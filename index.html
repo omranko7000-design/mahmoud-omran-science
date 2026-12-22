@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>منصة مستر محمود عمران</title>
-<meta name="description" content="أوراق عمل العلوم التفاعلية للفصل الدراسي الثاني — اختيار من متعدد وصح وخطأ ومصطلحات وسؤال مقالي مع تصحيح فوري ومراجعة للأخطاء، ويعمل بدون إنترنت.">
+<meta name="description" content="أوراق العمل التفاعلية: علوم الفصل الدراسي الثاني (الخامس الابتدائي حتى الثالث المتوسط) وفيزياء 1 للأول الثانوي — مع تصحيح فوري ومراجعة للأخطاء، ويعمل بدون إنترنت.">
 <meta name="theme-color" content="#281640">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
-<meta name="claude:search" content="منصة مستر محمود عمران لأوراق عمل العلوم التفاعلية للفصل الدراسي الثاني، مرتبة حسب الصف ثم الفصل والدرس. الطالب يحل ورقة العمل سؤالًا بسؤال: اختيار من متعدد وصح وخطأ ومصطلحات في شكل اختيارات، مع تصحيح فوري ونتيجة ومراجعة للأخطاء، والسؤال المقالي مع إجابته النموذجية. تصميم بنفسجي ليلي ولافندر وذهبي، والإجابة الصحيحة تركواز والخاطئة وردي هادئ، مناسب للعرض على شاشة الكمبيوتر أو البروجكتور ويعمل على الجوال.">
+<meta name="claude:search" content="منصة مستر محمود عمران لأوراق العمل التفاعلية: علوم الفصل الدراسي الثاني (الخامس الابتدائي حتى الثالث المتوسط) وفيزياء 1 للأول الثانوي، مرتبة حسب الصف ثم الفصل والدرس. الطالب يحل ورقة العمل سؤالًا بسؤال: اختيار من متعدد وصح وخطأ ومصطلحات في شكل اختيارات، مع تصحيح فوري ونتيجة ومراجعة للأخطاء، والسؤال المقالي مع إجابته النموذجية. تصميم بنفسجي ليلي ولافندر وذهبي، والإجابة الصحيحة تركواز والخاطئة وردي هادئ، مناسب للعرض على شاشة الكمبيوتر أو البروجكتور ويعمل على الجوال.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -45,6 +45,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 main{flex:1;display:flex;flex-direction:column;width:100%;padding:14px clamp(14px,3vw,44px) 10px}
 main::after{content:"منصة مستر محمود عمران";display:block;text-align:center;color:rgba(245,241,250,.6);font-size:.8rem;margin:22px 0 4px}
 h1{font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.2;margin:6px 0 4px;color:var(--lavw)}
+sub{font-size:.68em;line-height:0}
 .sub{color:rgba(245,241,250,.85);margin:0 0 14px}
 h2.ch{color:var(--lavw);font-size:clamp(1.15rem,2.2vw,1.6rem);margin:22px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h2.ch small{color:var(--lav);font-weight:600;font-size:.8em}
@@ -126,14 +127,16 @@ h2.ch small{color:var(--lav);font-weight:600;font-size:.8em}
 <main id="app"><h1>أوراق عمل العلوم</h1><p class="sub">جاري تحميل الأسئلة…</p></main>
 <script>
 {
-const LET=['أ','ب','ج','د'], ORD={7:'السابع',8:'الثامن',9:'التاسع',10:'العاشر',11:'الحادي عشر',12:'الثاني عشر',13:'الثالث عشر'};
+const LET=['أ','ب','ج','د'], ORD={1:'الأول',2:'الثاني',3:'الثالث',4:'الرابع',5:'الخامس',6:'السادس',7:'السابع',8:'الثامن',9:'التاسع',10:'العاشر',11:'الحادي عشر',12:'الثاني عشر',13:'الثالث عشر'};
 const SEC=['السؤال الأول: اختر الإجابة الصحيحة','السؤال الثاني: صح أم خطأ؟','السؤال الثالث: اختر المصطلح العلمي المناسب','السؤال الرابع: أجب عن السؤال الآتي'];
 const $=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let FMT=0;const fx=s=>FMT?esc(s).replace(/(^|[^A-Za-z])(v|d|f|μ|F|a|R|A)_?(f|i|k|s|N|gx|gy|g|C|x|y)(?![A-Za-z])/g,'$1$2<sub>$3</sub>'):esc(s);
+const OF=(g,s)=>'ورقة العمل '+s.k+(g.of?' من '+g.of:'');
 let G=[], R={}, Q=null; // R: answers per sheet id {i: picked}, best per sheet in R._best
 function hdr(g,s){
-  document.getElementById('bt').textContent='أوراق عمل العلوم'+(g?' · الصف '+g.name:'');
-  document.getElementById('bc').textContent=s?('الفصل '+ORD[s.ch]+' : '+s.cn):'الفصل الدراسي الثاني';
+  document.getElementById('bt').textContent='أوراق عمل '+(g?g.subj+' · '+g.lbl:'العلوم');FMT=g&&g.fmt?1:0;
+  document.getElementById('bc').textContent=s?('الفصل '+ORD[s.ch]+' : '+s.cn):(g&&!g.of?g.sheets.length+' ورقة عمل · ورقة لكل درس':'الفصل الدراسي الثاني');
 }
 function steps(s){
   const a=[];
@@ -149,10 +152,10 @@ function home(gid){
   if(g&&R._lastGrade!==g.id){R._lastGrade=g.id;snap();}
   const by=[];g.sheets.forEach((s,i)=>{let c=by.find(x=>x.ch===s.ch);if(!c)by.push(c={ch:s.ch,cn:s.cn,ls:[]});
     let l=c.ls.find(x=>x.name===s.lesson);if(!l)c.ls.push(l={name:s.lesson,sh:[]});l.sh.push(i)});
-  $.innerHTML=`<h1>أوراق عمل العلوم</h1><p class="sub">اختر صفك، ثم ورقة العمل، وحل الأسئلة سؤالًا بسؤال.</p>
+  $.innerHTML=`<h1>أوراق عمل ${esc(g.subj)}</h1><p class="sub">اختر صفك أو مادتك، ثم ورقة العمل، وحل الأسئلة سؤالًا بسؤال.</p>
   <div class="chips">${G.map(x=>`<button class="chip ${x.id===g.id?'on':''}" data-g="${x.id}">${esc(x.name)}</button>`).join('')}</div>
   ${by.map(c=>`<h2 class="ch">الفصل ${ORD[c.ch]}<small>${esc(c.cn)}</small></h2>${c.ls.map(l=>`<div class="card lesson"><h3>الدرس: ${esc(l.name)}</h3><div class="sheets">${l.sh.map(i=>{const s=g.sheets[i],b=(R._best||{})[g.id+'-'+(i+1)];
-    return `<button class="sh" data-s="${g.id}-${i+1}"><span class="num">${s.k}</span><span class="lt">${esc(s.part||('ورقة العمل '+s.k))}<small>ورقة العمل ${s.k} من 3 · ${s.mcq.length+s.tf.length+s.terms.length+1} سؤال</small></span>${b!=null?`<span class="best">${b}</span>`:''}</button>`}).join('')}</div></div>`).join('')}`).join('')}`;
+    return `<button class="sh" data-s="${g.id}-${i+1}"><span class="num">${s.k}</span><span class="lt">${esc(s.part||('ورقة العمل '+s.k))}<small>${OF(g,s)} · ${s.mcq.length+s.tf.length+s.terms.length+1} سؤال</small></span>${b!=null?`<span class="best">${b}</span>`:''}</button>`}).join('')}</div></div>`).join('')}`).join('')}`;
   $.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.g});
   $.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.s});
 }
@@ -164,17 +167,17 @@ function openSheet(gid,n){
 function stat(){const a=R[Q.id];let ok=0,d=0;Q.st.forEach((q,i)=>{if(!q.essay&&a[i]!=null){d++;if(a[i]===q.c)ok++}});return[ok,d]}
 function draw(){
   const {s,st}=Q,i=Q.i,q=st[i],a=R[Q.id],p=a[i];const [ok]=stat();R[Q.id]._i=i;
-  let h=`<div class="top"><button class="back" id="b">← أوراق العمل</button><div class="where">الدرس: ${esc(s.lesson)}<small>${s.part?esc(s.part)+' · ':''}ورقة العمل ${s.k} من 3</small></div><span class="cnt">${i+1} / ${st.length} · الصحيح ${ok}</span></div>
+  let h=`<div class="top"><button class="back" id="b">← أوراق العمل</button><div class="where">الدرس: ${esc(s.lesson)}<small>${s.part?esc(s.part)+' · ':''}${OF(Q.g,s)}</small></div><span class="cnt">${i+1} / ${st.length} · الصحيح ${ok}</span></div>
   <div class="bar"><i style="width:${(i+1)/st.length*100}%"></i></div>
   <div class="dots">${st.map((x,k)=>{const v=a[k];const c=x.essay?(v?'seen':''):(v==null?'':(v===x.c?'ok':'bad'));return `<button class="${c} ${k===i?'cur':''}" data-k="${k}" aria-label="السؤال ${k+1}">${k+1}</button>`}).join('')}</div>
-  <div class="card q"><span class="sec">${SEC[q.sec]} · ${q.n}</span><p class="qt">${esc(q.t)}</p>`;
+  <div class="card q"><span class="sec">${q.sec===3&&Q.g.s4?Q.g.s4:SEC[q.sec]} · ${q.n}</span><p class="qt">${fx(q.t)}</p>`;
   if(q.essay){
-    h+=p?`<div class="model">${esc(q.ans)}</div>`:`<div class="nav" style="margin-top:0"><button class="btn" id="show">اعرض الإجابة النموذجية</button></div>`;
+    h+=p?`<div class="model">${fx(q.ans)}</div>`:`<div class="nav" style="margin-top:0"><button class="btn" id="show">اعرض الإجابة النموذجية</button></div>`;
   }else{
     h+=`<div class="opts ${q.two?'two':''}">${q.o.map((o,k)=>{let c=Q.sel===k?'sel':'';if(p!=null){c=k===q.c?'ok':k===p?'bad':'dim'}
-      return `<button class="opt ${c}" data-o="${k}" ${p!=null?'disabled':''}>${q.two?'':`<span class="l">${LET[k]}</span>`}<span class="x">${esc(o)}</span></button>`}).join('')}</div>`;
+      return `<button class="opt ${c}" data-o="${k}" ${p!=null?'disabled':''}>${q.two?'':`<span class="l">${LET[k]}</span>`}<span class="x">${fx(o)}</span></button>`}).join('')}</div>`;
     if(p==null)h+=`<div class="nav"><button class="btn chk" id="ck" ${Q.sel==null?'disabled':''}>تحقق من الإجابة</button></div>`;
-    if(p!=null)h+=p===q.c?`<p class="fb ok">إجابة صحيحة ✓</p>`:`<p class="fb bad">إجابة خاطئة، والصحيح: ${q.two?q.o[q.c]:'('+LET[q.c]+') '+esc(q.o[q.c])}</p>`;
+    if(p!=null)h+=p===q.c?`<p class="fb ok">إجابة صحيحة ✓</p>`:`<p class="fb bad">إجابة خاطئة، والصحيح: ${q.two?q.o[q.c]:'('+LET[q.c]+') '+fx(q.o[q.c])}</p>`;
   }
   h+=`<div class="nav"><button class="btn alt" id="pv" ${i?'':'disabled'}>السابق</button><button class="btn" id="nx">${i+1<st.length?'التالي':'عرض النتيجة'}</button></div></div>
   <p class="hint">على الكمبيوتر: الأرقام 1–4 لاختيار الإجابة، وEnter للتحقق، والأسهم للتنقل بين الأسئلة.</p>`;
@@ -198,7 +201,7 @@ function result(){
   $.innerHTML=`<div class="top"><button class="back" id="b">← أوراق العمل</button></div>
   <div class="card">${great?'<p class="star">★ ★ ★</p>':''}<div class="big">${ok} / ${tot}</div><p class="mid">${d<tot?`لم تُجب عن ${tot-d} سؤال · `:''}${great?'ممتاز':good?'جيد، كمّل':'راجع الدرس وأعد المحاولة'}</p>
   <div class="nav"><button class="btn" id="again">أعد الورقة</button>${nx?`<button class="btn alt" id="next">الورقة التالية</button>`:''}</div></div>
-  ${wrong.length?`<div class="card"><h3 class="rv-h">مراجعة الأخطاء (${wrong.length})</h3>${wrong.map(w=>`<div class="rv"><b>${esc(w.q.t)}</b>${w.v!=null?`<em>إجابتك: ${esc(w.q.o[w.v])}</em> · `:'<em>لم تُجب</em> · '}<span>الصحيح: ${esc(w.q.o[w.q.c])}</span></div>`).join('')}</div>`:''}`;
+  ${wrong.length?`<div class="card"><h3 class="rv-h">مراجعة الأخطاء (${wrong.length})</h3>${wrong.map(w=>`<div class="rv"><b>${fx(w.q.t)}</b>${w.v!=null?`<em>إجابتك: ${fx(w.q.o[w.v])}</em> · `:'<em>لم تُجب</em> · '}<span>الصحيح: ${fx(w.q.o[w.q.c])}</span></div>`).join('')}</div>`:''}`;
   scrollTo(0,0);snap();
   $.querySelector('#b').onclick=()=>{location.hash=Q.g.id};
   $.querySelector('#again').onclick=()=>{R[Q.id]={};openSheet(Q.g.id,Q.n);snap()};
@@ -211,7 +214,7 @@ addEventListener('keydown',e=>{if(!Q||e.altKey||e.ctrlKey||e.metaKey)return;cons
   if(e.key==='Enter'&&Q.sel!=null){e.preventDefault();check();return}
   if(e.key==='ArrowLeft'){e.preventDefault();Q.i+1<Q.st.length?go(Q.i+1):result()}
   else if(e.key==='ArrowRight'){e.preventDefault();go(Q.i-1)}});
-function route(){const m=location.hash.slice(1).match(/^(g\d+)(?:-(\d+))?$/);if(m&&m[2])openSheet(m[1],+m[2]);else home(m?m[1]:null);scrollTo(0,0)}
+function route(){const m=location.hash.slice(1).match(/^([gp]\d+)(?:-(\d+))?$/);if(m&&m[2])openSheet(m[1],+m[2]);else home(m?m[1]:null);scrollTo(0,0)}
 const STORE_KEY='mahmoud-omran-progress-v1';
 function loadLocal(){try{const s=localStorage.getItem(STORE_KEY);return s?JSON.parse(s):null}catch(e){return null}}
 function snap(){

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mahmoud-omran-pwa-v1';
+const CACHE_NAME = 'mahmoud-omran-pwa-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -56,7 +56,7 @@ self.addEventListener('fetch', (event) => {
   // Only handle same-origin requests
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: serve cached app shell when offline
+  // Navigation requests: network-first, fallback to cached app shell offline
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
@@ -72,7 +72,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Core static files & data.json: cache-first for instant offline loading
+  // Question bank (data.json): network-first so future question edits reach students automatically,
+  // with instant fallback to cached copy when offline
+  if (url.pathname.endsWith('/data.json')) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./data.json', copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match('./data.json'))
+    );
+    return;
+  }
+
+  // Static assets (logo, icons, manifest): cache-first for fast loading
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
